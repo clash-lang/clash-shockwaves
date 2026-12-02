@@ -30,3 +30,17 @@ jobs:
           name: VCD test output
           path: clash-shockwaves/test
           if-no-files-found: error
+
+  nix-builds:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        ghc-version: ["ghc9141","ghc9124","ghc9103","ghc967"]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Build Nix
+        run: |
+          nix build -L .#{{matrix.ghc-version}}.default --override-input clash-compiler github:clash-lang/clash-compiler?ref=v1.10.4
+

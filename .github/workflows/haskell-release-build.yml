@@ -61,3 +61,23 @@ jobs:
           args: "clash-shockwaves/dist-newstyle/sdist/clash-shockwaves*.tar.gz"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  build-nix:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        ghc-version: ["ghc9141","ghc9124","ghc9103","ghc967"]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Build Nix
+         run: |
+          nix build -L .#{{matrix.ghc-version}}.default --override-input clash-compiler github:clash-lang/clash-compiler?ref=v1.10.4
+      - name: Cachix
+        if: "!inputs.fork_pr && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/1.10')"
+        env:
+          CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
+        run: |
+          nix path-info .#{{matrix.ghc-version}}.default --override-input clash-compiler github:clash-lang/clash-compiler?ref=v1.10.4 \
+            | cachix push clash-lang
