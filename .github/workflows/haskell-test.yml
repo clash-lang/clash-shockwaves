@@ -52,5 +52,5 @@ jobs:
         uses: actions/checkout@v4
       - name: Build Nix
         run: |
-          nix build -L .#{{matrix.ghc-version}}.default --override-input clash-compiler github:clash-lang/clash-compiler?ref=v1.10.4
+          nix build -L .#${{matrix.ghc-version}}.default --override-input clash-compiler github:clash-lang/clash-compiler?ref=v1.10.4
 
