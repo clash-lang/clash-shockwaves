@@ -1,43 +1,31 @@
 
-
 # GIT setup
-Development of the Haskell library, Surfer extension and documentation/tools happens
-in the `haskell`, `surfer` and `common` branches.
-
-These are merged together in `main`.
-
-Version numbers are postfixed with `H` for Haskell, `S` for Surfer, and `D` for
-documentation.
+Development happens on `main`. From here, major releases branch off.
+Development branches are squashed when merging to `main`.
 
 # Releasing
-
-Assuming the changes have been merged to master.
-
-Run tests!
-
-- Update the version numbers of the changed parts.
-- Update the changelog.
+Check whether all changes have been merged!
 
 ## Major version
 Create a major version branch from `main`, called `<X>.<Y>`.
+Continue with a minor release.
 
 ## Minor version
-Merge the `main` branch into the release branch.
+Create a branch `release/<X>.<Y>.<Z>` off of `<X>.<Y>`.
+- Update the version numbers:
+    - `clash-shockwaves/clash-shockwaves.cabal`
+    - `surfer-shockwaves/Cargo.toml`
+    - `surfer-shockwaves/VERSION`
+    - `flake.nix`
+    - `.github/workflows/haskell-release-build.yml` (in the nix cache section)
+- In a single, separate commit, aggregate the changelog entries.
+- Create a PR to `<X>.<Y>`. Wait for the checks to pass, then merge.
+- Create an official release on `<X>.<Y>` with tag `v<X>.<Y>.<Z>`. This triggers the
+  release CI.
+- Upload the artefact that is created to Stackage.
+- On `main`, create `changelog/<X>.<Y>.<Z>` and cherry pick the changelog commit.
+  Create a PR to `main` and merge it.
 
-## Both
+# Backporting fixes
+Cherry-pick bugfix commits into the version branch. Do a minor release.
 
-- Tag the last commit on the version branch with `v<X>.<Y>.<Z>[hsd]`
-
-Get the docs to Hackage somehow???
-
-# Bugfixes to older versions
-
-## Backporting fixes
-Cherry-pick bugfix commits into the version branch.
-
-## Version-specific bugs
-Update version branch directly.
-
-## Both
-
-Update version numbers and changelog in the version branch, tag and push docs.
