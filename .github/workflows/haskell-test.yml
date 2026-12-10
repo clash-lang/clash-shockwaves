@@ -30,3 +30,27 @@ jobs:
           name: VCD test output
           path: clash-shockwaves/test
           if-no-files-found: error
+
+  nix-builds:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        ghc-version: ["ghc9141","ghc9124","ghc9103","ghc967"]
+    steps:
+      - name: Install Nix
+        uses: DeterminateSystems/determinate-nix-action@d96678350ffd6a456235832eb11e1c491589b7bb # v3.21.8
+        with:
+          extra-conf: |
+            extra-substituters = https://clash-lang.cachix.org
+            extra-trusted-public-keys = clash-lang.cachix.org-1:/2N1uka38B/heaOAC+Ztd/EWLmF0RLfizWgC5tamCBg=
+
+      - name: Enable Nix cache
+        uses: DeterminateSystems/flakehub-cache-action@3be0931021788e3bb4df65f59a555039c2fa2d46 # v3.21.7
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Build Nix
+        run: |
+          nix build -L .#${{matrix.ghc-version}}.default --override-input clash-compiler github:clash-lang/clash-compiler?ref=v1.10.4
+
