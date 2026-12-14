@@ -73,7 +73,7 @@ Imagine we have the following code
 
 ```hs
 data Led = Red | Green | Blue
-  deriving (Generic,Typeable,BitPack,NFDataX)
+  deriving (Generic, BitPack, NFDataX)
 
 disco :: SystemClockResetEnable => Signal System Led
 disco = register Red $ next <$> disco
@@ -109,7 +109,7 @@ to create subsignals for constructors and data fields.
 If we add `Waveform` to our type:
 ```hs
 data Led = Red | Green | Blue
-  deriving (Generic,Typeable,BitPack,NFDataX,Waveform)
+  deriving (Generic, BitPack, NFDataX, Waveform)
 ```
 and run the code again, it should now compile and run. Opening the file in `Surfer`, we see:
 

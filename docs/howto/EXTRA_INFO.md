@@ -14,7 +14,7 @@ Let's assume we have our datatype `Coordinate`:
 import Clash.Shockwaves
 
 data Coordinate = Coordinate{ x::Int, y::Int }
-  deriving (Typeable,Generic,BitPack,NFDataX,Waveform)
+  deriving (Generic, BitPack, NFDataX, Waveform)
 
 norm :: Coordinate -> Float
 norm Coordinate{x,y} = sqrt $ fromIntegral (x*x + y*y)
@@ -29,7 +29,7 @@ import Clash.Shockwaves.Waveform
 import Clash.Shockwaves.LUT
 
 data Coordinate = Coordinate Int Int
-  deriving (Typeable,Generic,BitPack,NFDataX,Show)
+  deriving (Generic, BitPack, NFDataX, Show)
   deriving Waveform via WaveformForLut Coordinate
 
 instance WaveformLUT Coordinate where

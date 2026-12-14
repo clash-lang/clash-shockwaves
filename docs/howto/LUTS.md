@@ -72,7 +72,7 @@ and simply overwrite `Show`:
 
 ```hs
 data MyEither a b c = Left a | Middle b | Right c
-  deriving (BitPack,Generic,Typeable,NFDataX)
+  deriving (BitPack, Generic, NFDataX)
   deriving Waveform via (WaveformForLut (MyEither a b c))
 
 instance (Show a, Show b, Show c) => Show (MyEither a b c)
@@ -117,7 +117,7 @@ custom color style to each value individually.
 import Clash.Shockwaves.Style
 
 data MyRGB = MyRGB Int Int Int
-  deriving (Generic,Typeable,NFDataX,BitPack)
+  deriving (Generic, NFDataX, BitPack)
   deriving Waveform via WaveformForLut MyRGB
 
 hex n = showHex (n `div` 16) . showHex (n `rem` 16)

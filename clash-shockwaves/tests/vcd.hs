@@ -15,8 +15,6 @@ import Tests.Types
 
 import qualified Data.Text as Text
 
--- import Data.Proxy
--- import Data.Typeable
 import qualified Data.List as L
 
 import System.Directory
