@@ -13,7 +13,6 @@ module Clash.Shockwaves.Internal.Types where
 
 import Clash.Prelude hiding (sub)
 import Clash.Shockwaves.Internal.BitList (BitList)
-import Data.Data (Typeable)
 import qualified Data.List as L
 import Data.Map as M
 
@@ -119,7 +118,7 @@ data NumberFormat
     NFOct
   | -- | A binary value. Supports partially undefined values.
     NFBin
-  deriving (Show, Typeable, Generic, NFData)
+  deriving (Show, Generic, NFData)
 
 -- | A type for defining spacers and the way they are placed.
 type NumberSpacer = Maybe (Integer, String)

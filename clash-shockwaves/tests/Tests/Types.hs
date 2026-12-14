@@ -7,7 +7,6 @@ module Tests.Types where
 import Clash.Prelude hiding (bitSize)
 import Clash.Shockwaves.LUT
 import Clash.Shockwaves.Waveform
-import Data.Typeable
 
 import qualified Data.List as L
 
@@ -19,26 +18,26 @@ no fields / one field / two fields / multiple fields / struct
 -}
 
 data S = S
-  deriving (ShowX, BitPack, NFDataX, Generic, Typeable, Waveform)
+  deriving (ShowX, BitPack, NFDataX, Generic, Waveform)
 data M = Ma | Mb | Mc
-  deriving (ShowX, BitPack, NFDataX, Generic, Typeable, Waveform)
+  deriving (ShowX, BitPack, NFDataX, Generic, Waveform)
 
 data U = U
-  deriving (ShowX, BitPack, NFDataX, Generic, Typeable, Waveform)
+  deriving (ShowX, BitPack, NFDataX, Generic, Waveform)
 data F = M Bool Int
-  deriving (ShowX, BitPack, NFDataX, Generic, Typeable, Waveform)
+  deriving (ShowX, BitPack, NFDataX, Generic, Waveform)
 
 infixl 5 ://:
 data Op a b = a ://: b
-  deriving (ShowX, BitPack, NFDataX, Generic, Typeable)
+  deriving (ShowX, BitPack, NFDataX, Generic)
 instance (Waveform a, Waveform b) => Waveform (Op a b) where
   translator = renameFields [["lhs", "rhs"]] $ defaultTranslator @(Op a b)
 
 data St = St {a :: Bool, b :: Int}
-  deriving (ShowX, BitPack, NFDataX, Generic, Typeable, Waveform)
+  deriving (ShowX, BitPack, NFDataX, Generic, Waveform)
 
 data C = Red | Green | Blue
-  deriving (ShowX, BitPack, NFDataX, Generic, Typeable)
+  deriving (ShowX, BitPack, NFDataX, Generic)
 instance Waveform C where
   constructorStyles = [WSVar "red" "#f00", WSVar "green" "lime", WSVar "blue" "#0000ff"]
 
@@ -49,12 +48,12 @@ data Mix z
   | C Bool Int
   | D {x :: Bool, y :: Int}
   | (Unsigned 4) :**: z
-  deriving (ShowX, BitPack, NFDataX, Generic, Typeable, Waveform)
+  deriving (ShowX, BitPack, NFDataX, Generic, Waveform)
 
 data L
   = La Bool Bool
   | Lb Bool Bool
-  deriving (ShowX, BitPack, NFDataX, Generic, Typeable)
+  deriving (ShowX, BitPack, NFDataX, Generic)
   deriving (Waveform) via (WaveformForLut L)
 
 instance WaveformLUT L where
@@ -67,7 +66,7 @@ instance WaveformLUT L where
     styleL (Lb _ _) = "green"
 
 newtype Pointer a = Pointer (Unsigned a)
-  deriving (Generic, BitPack, NFDataX, Typeable, ShowX)
+  deriving (Generic, BitPack, NFDataX, ShowX)
 
 instance (KnownNat a) => Waveform (Pointer a) where
   translator =
@@ -78,7 +77,7 @@ instance (KnownNat a) => Waveform (Pointer a) where
         , rangeTrans = [((0, 1), tConst $ Just ("NULL", WSWarn, 11))]
         }
 
-newtype NumRep a = NumRep a deriving (Generic, BitPack, NFDataX, Typeable, ShowX)
+newtype NumRep a = NumRep a deriving (Generic, BitPack, NFDataX, ShowX)
 
 instance (Waveform a) => Waveform (NumRep a) where
   translator =
@@ -105,7 +104,7 @@ instance (Waveform a) => Waveform (NumRep a) where
         }
 
 newtype LittleEndian = LittleEndian (Unsigned 24)
-  deriving (Generic, BitPack, Typeable, NFDataX, ShowX)
+  deriving (Generic, BitPack, NFDataX, ShowX)
 
 instance Waveform LittleEndian where
   translator =
@@ -117,7 +116,7 @@ instance Waveform LittleEndian where
         }
 
 data SumStruct = SSA {sub :: Maybe Bool} | SSB | SSC {sub2 :: Either Bool Bool} | SSD
-  deriving (Generic, BitPack, Typeable, NFDataX, ShowX)
+  deriving (Generic, BitPack, NFDataX, ShowX)
 
 instance Waveform SumStruct where
   translator =

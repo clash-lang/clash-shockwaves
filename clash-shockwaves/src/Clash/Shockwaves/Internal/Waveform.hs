@@ -709,7 +709,7 @@ isntance WaveformLUT T where
   ...
 @
 -}
-newtype WaveformForLut a = WaveformForLut a deriving (Generic, BitPack, Typeable)
+newtype WaveformForLut a = WaveformForLut a deriving (Generic, BitPack)
 
 instance
   (Waveform a, WaveformLUT a, BitPack a, Typeable a) =>
@@ -805,7 +805,7 @@ class (BitPack a, Typeable a) => WaveformConst a where
   {-# MINIMAL constTrans | constRen #-}
 
 -- | Helper class for deriving 'Waveform' for types implementing 'WaveformConst'.
-newtype WaveformForConst a = WfConst a deriving (Generic, BitPack, Typeable)
+newtype WaveformForConst a = WfConst a deriving (Generic, BitPack)
 
 instance
   (WaveformConst a, BitPack a, Typeable a) =>
@@ -826,7 +826,7 @@ deriving via WaveformForNumber NFSig ('Just '(3,"_")) instance Waveform (Signed 
 -}
 newtype WaveformForNumber (f :: NumberFormat) (s :: Maybe NSPair) a
   = WaveformForNumber a
-  deriving (Generic, BitPack, Typeable)
+  deriving (Generic, BitPack)
 
 -- | Pair of a 'Nat' and 'Symbol', used for type-level spacer values.
 type NSPair = (Nat, Symbol)

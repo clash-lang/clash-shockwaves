@@ -85,11 +85,11 @@ main = do
 ## Derive Waveform
 
 The easiest way to use Shockwaves is to simply derive the `Waveform` class for all types
-that appear in the output. This requires `Generic` and `Typeable` to also be derived.
+that appear in the output. This requires `Generic` to also be derived.
 
 ```hs
 data MyData = A Int | B Bool
-  deriving (Generic,Typeable,Waveform,NFDataX,BitPack)
+  deriving (Generic,Waveform,NFDataX,BitPack)
 ```
 
 ## Adding coloured constructors

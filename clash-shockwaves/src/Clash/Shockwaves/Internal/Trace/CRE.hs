@@ -14,7 +14,6 @@ import Clash.Explicit.Prelude (noReset, register)
 import Clash.Prelude hiding (register, traceSignal)
 import qualified Data.List as L
 import Data.Tuple.Extra (uncurry3)
-import Data.Typeable
 
 import Clash.Shockwaves.LUT
 import Clash.Shockwaves.Trace
@@ -29,19 +28,19 @@ __NB__: This is not a traditional clock wave! The clock signal alternates
 data ClockWave
   = ClockWave Bool
   | ClockInit
-  deriving (Generic, Typeable, BitPack, NFDataX)
+  deriving (Generic, BitPack, NFDataX)
 
 {- | A type for displaying a reset signal.
 The styles can be configured through style variables @reset_off@ and @reset_on@.
 -}
 newtype ResetWave (dom :: Domain) = ResetWave Bool
-  deriving (Generic, Typeable, BitPack, NFDataX)
+  deriving (Generic, BitPack, NFDataX)
 
 {- | A type for displaying an enable signal.
 The styles can be configured through style variables @enable_off@ and @enable_on@.
 -}
 newtype EnableWave = EnableWave Bool
-  deriving (Generic, Typeable, BitPack, NFDataX)
+  deriving (Generic, BitPack, NFDataX)
 
 {- | A type for displaying clock, reset and enable signals.
 See t'ClockWave', t'ResetWave' and t'EnableWave'.
@@ -51,7 +50,7 @@ The combined style of both being active can be configured through the style
 vairable @reset_on_enable_off@.
 -}
 data CREWave dom = CREWave {clock :: ClockWave, reset :: ResetWave dom, enable :: EnableWave}
-  deriving (Generic, Typeable, BitPack, NFDataX)
+  deriving (Generic, BitPack, NFDataX)
   deriving (Waveform) via (WaveformForLut (CREWave dom))
 
 vConst :: Render -> Translator
